@@ -82,7 +82,7 @@ export default function App() {
           <div className="flex gap-5 text-2xl text-slate-400">
             <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-slate-100 transition"><FaGithub /></a>
             <a href="https://t.me" target="_blank" rel="noreferrer" className="hover:text-blue-400 transition"><FaTelegram /></a>
-            <a href="mailto:example@mail.com" className="hover:text-red-400 transition"><FaEnvelope /></a>
+            <a href="zulunovnurik555@gmail.com" className="hover:text-red-400 transition"><FaEnvelope /></a>
           </div>
         </section>
       </main>
