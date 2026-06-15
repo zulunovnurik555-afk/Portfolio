@@ -1,7 +1,13 @@
+import { useState } from "react";
 import { projects } from "./projectsData";
+import { translations } from "./languages";
 import { FaGithub, FaTelegram, FaEnvelope } from "react-icons/fa";
 
 export default function App() {
+  // По умолчанию ставим русский язык ('ru'). Можно поменять на 'ky' или 'en'
+  const [lang, setLang] = useState("ru");
+  const t = translations[lang];
+
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans antialiased selection:bg-blue-500/30">
       {/* HEADER */}
@@ -10,59 +16,73 @@ export default function App() {
           <a href="#" className="text-xl font-bold tracking-tight text-blue-400 hover:text-blue-300 transition-colors">
             Нурсултан.Dev
           </a>
-          <nav className="flex gap-6 text-sm font-medium text-slate-400">
-            <a href="#about" className="hover:text-blue-400 transition-colors">О себе</a>
-            <a href="#skills" className="hover:text-blue-400 transition-colors">Навыки</a>
-            <a href="#projects" className="hover:text-blue-400 transition-colors">Проекты</a>
-            <a href="#contact" className="hover:text-blue-400 transition-colors">Контакты</a>
-          </nav>
+          
+          <div className="flex items-center gap-6">
+            <nav className="hidden sm:flex gap-6 text-sm font-medium text-slate-400">
+              <a href="#about" className="hover:text-blue-400 transition-colors">{t.about}</a>
+              <a href="#skills" className="hover:text-blue-400 transition-colors">{t.skills}</a>
+              <a href="#projects" className="hover:text-blue-400 transition-colors">{t.projects}</a>
+              <a href="#contact" className="hover:text-blue-400 transition-colors">{t.contact}</a>
+            </nav>
+
+            {/* ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ */}
+            <div className="flex gap-1.5 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs font-semibold">
+              {["ru", "ky", "en"].map((l) => (
+                <button
+                  key={l}
+                  onClick={() => setLang(l)}
+                  className={`px-2.5 py-1 rounded-md uppercase transition-all ${
+                    lang === l ? "bg-blue-600 text-white shadow" : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-16 space-y-32">
         {/* HERO SECTION */}
-        <section id="hero" className="py-12 space-y-6 max-w-3xl animate-fadeIn">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 standard-border">
+        <section id="hero" className="py-12 space-y-6 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Доступен для интересных проектов и стажировок
+            {t.status}
           </div>
           <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent leading-none">
-            Привет, я Нурсултан Иматиллаев
+            {t.heroTitle}
           </h1>
           <p className="text-2xl font-semibold text-slate-300">
-            Frontend Разработчик
+            {t.heroSubtitle}
           </p>
           <p className="text-lg text-slate-400 leading-relaxed max-w-2xl">
-            Я специализируюсь на создании современных, быстрых и адаптивных интерфейсов на React. Превращаю сложные идеи в чистый код и удобные UX/UI решения, которые отлично работают на любых устройствах.
+            {t.heroDesc}
           </p>
           <div className="flex flex-wrap gap-4 pt-4">
             <a href="#projects" className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 font-medium text-sm shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5">
-              Посмотреть работы
+              {t.btnWorks}
             </a>
             <a href="#contact" className="px-6 py-3 rounded-xl border border-slate-700 hover:border-slate-600 font-medium text-sm transition-all hover:bg-slate-800/40">
-              Связаться со мной
+              {t.btnContact}
             </a>
           </div>
         </section>
 
         {/* ABOUT SECTION */}
         <section id="about" className="space-y-6 scroll-mt-24">
-          <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">О себе</h2>
+          <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.aboutTitle}</h2>
           <div className="grid gap-6 md:grid-cols-3 text-slate-400 text-base leading-relaxed">
             <div className="md:col-span-2 space-y-4">
-              <p>
-                Мой путь во фронтенд-разработке начался с глубокого интереса к тому, как устроены современные веб-ресурсы. Мне нравится видеть мгновенный результат своей работы — как строки кода превращаются в живой интерактивный интерфейс, с которым взаимодействуют люди.
-              </p>
-              <p>
-                Постоянно изучаю новые инструменты и лучшие практики веб-разработки. В каждый проект закладываю принципы семантической верстки, адаптивности и оптимизации производительности.
-              </p>
+              <p>{t.aboutText1}</p>
+              <p>{t.aboutText2}</p>
             </div>
             <div className="p-6 rounded-2xl bg-slate-800/20 border border-slate-800/80 space-y-4">
-              <h3 className="text-sm font-semibold uppercase text-slate-200 tracking-wider">Мои приоритеты:</h3>
+              <h3 className="text-sm font-semibold uppercase text-slate-200 tracking-wider">{t.prioritiesTitle}</h3>
               <ul className="space-y-2 text-sm">
-                <li className="flex items-center gap-2">🔹 Писать чистый и поддерживаемый код</li>
-                <li className="flex items-center gap-2">🔹 Разбираться в деталях под капотом</li>
-                <li className="flex items-center gap-2">🔹 Развиваться каждый день</li>
+                <li>{t.priority1}</li>
+                <li>{t.priority2}</li>
+                <li>{t.priority3}</li>
               </ul>
             </div>
           </div>
@@ -70,7 +90,7 @@ export default function App() {
 
         {/* SKILLS SECTION */}
         <section id="skills" className="space-y-6 scroll-mt-24">
-          <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">Технологии & Навыки</h2>
+          <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.skillsTitle}</h2>
           <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
             <div className="p-5 rounded-2xl bg-slate-800/30 border border-slate-800 space-y-3">
               <h3 className="font-bold text-blue-400">Frontend Core</h3>
@@ -101,7 +121,7 @@ export default function App() {
 
         {/* PROJECTS SECTION */}
         <section id="projects" className="space-y-8 scroll-mt-24">
-          <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">Мои проекты</h2>
+          <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.projectsTitle}</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
             {projects.map((project) => (
               <div key={project.id} className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between group shadow-md">
@@ -109,8 +129,9 @@ export default function App() {
                   <h3 className="text-xl font-bold text-slate-200 group-hover:text-blue-400 transition-colors">
                     {project.title}
                   </h3>
+                  {/* Описание проекта берем в зависимости от языка */}
                   <p className="text-sm text-slate-400 leading-relaxed">
-                    {project.description}
+                    {lang === "ky" ? "Кыргызстандын технологиялык хабы үчүн веб-платформа." : lang === "en" ? "Web platform for the technology hub of Kyrgyzstan." : project.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {project.tags.map((tag) => (
@@ -122,10 +143,10 @@ export default function App() {
                 </div>
                 <div className="flex gap-4 pt-6 text-sm font-medium border-t border-slate-800/40 mt-6">
                   <a href={project.github} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
-                    GitHub Исходник
+                    {t.gitSource}
                   </a>
                   <a href={project.live} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-200 transition-colors">
-                    Живой сайт →
+                    {t.liveSite}
                   </a>
                 </div>
               </div>
@@ -135,9 +156,9 @@ export default function App() {
 
         {/* CONTACT SECTION */}
         <section id="contact" className="space-y-6 scroll-mt-24 py-8 border-t border-slate-800/60">
-          <h2 className="text-3xl font-bold tracking-tight">Контакты</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t.contact}</h2>
           <p className="text-slate-400 max-w-md text-sm leading-relaxed">
-            Буду рад обсудить стажировку, совместную разработку или ответить на вопросы. Напиши мне на любой удобной платформе:
+            {t.contactDesc}
           </p>
           <div className="flex gap-6 text-2xl pt-2">
             <a href="https://github.com/zulunovnurik555-afk" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-100 transition-colors" title="GitHub">
@@ -155,7 +176,7 @@ export default function App() {
 
       {/* FOOTER */}
       <footer className="border-t border-slate-800/40 py-8 text-center text-xs text-slate-500">
-        <p>&copy; {new Date().getFullYear()} Иматиллаев Нурсултан. Все права защищены.</p>
+        <p>&copy; {new Date().getFullYear()} Иматиллаев Нурсултан. {t.footerRights}</p>
       </footer>
     </div>
   );
