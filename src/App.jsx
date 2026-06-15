@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { projects } from "./projectsData";
-import { translations } from "./languages";
+import { projects } from "./projectsData.js";
 import { FaGithub, FaTelegram, FaEnvelope } from "react-icons/fa";
+import { translations } from "./Language";
 
 export default function App() {
   // По умолчанию ставим русский язык ('ru'). Можно поменять на 'ky' или 'en'
