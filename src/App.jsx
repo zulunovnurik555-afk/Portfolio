@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { translations } from "./languages";
+import { translations } from "./languages.js";
 import { FaGithub, FaTelegram, FaEnvelope, FaSpinner, FaCodeBranch, FaStar } from "react-icons/fa";
 
 export default function App() {
