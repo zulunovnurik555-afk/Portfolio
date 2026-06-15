@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { translations } from "./languages.js";
 import { FaGithub, FaTelegram, FaEnvelope, FaSpinner, FaCodeBranch, FaStar } from "react-icons/fa";
+import { translations } from "./Language";
 
 export default function App() {
   const [lang, setLang] = useState("ru");
@@ -27,7 +27,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans antialiased selection:bg-blue-500/30">
-      {/* HEADER */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-slate-800/60">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="#" className="text-xl font-bold tracking-tight text-blue-400 hover:text-blue-300 transition-colors">
@@ -42,7 +41,6 @@ export default function App() {
               <a href="#contact" className="hover:text-blue-400 transition-colors">{t.contact}</a>
             </nav>
 
-            {/* LANGUAGES TOGGLE */}
             <div className="flex gap-1.5 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs font-semibold">
               {["ru", "ky", "en"].map((l) => (
                 <button
@@ -61,7 +59,6 @@ export default function App() {
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-16 space-y-32">
-        {/* HERO */}
         <section id="hero" className="py-12 space-y-6 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -86,7 +83,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* ABOUT */}
         <section id="about" className="space-y-6 scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.aboutTitle}</h2>
           <div className="grid gap-6 md:grid-cols-3 text-slate-400 text-base leading-relaxed">
@@ -105,7 +101,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* SKILLS */}
         <section id="skills" className="space-y-6 scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.skillsTitle}</h2>
           <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
@@ -136,7 +131,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* PROJECTS */}
         <section id="projects" className="space-y-8 scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.projectsTitle}</h2>
           
@@ -180,7 +174,6 @@ export default function App() {
           )}
         </section>
 
-        {/* CONTACT */}
         <section id="contact" className="grid gap-8 md:grid-cols-2 scroll-mt-24 py-8 border-t border-slate-800/60">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight">{t.contact}</h2>
@@ -189,7 +182,7 @@ export default function App() {
             </p>
             <div className="flex gap-6 text-2xl pt-2">
               <a href="https://github.com/zulunovnurik555-afk" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-100 transition-colors"><FaGithub /></a>
-              <a href="https://t.me" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-blue-400 transition-colors"><FaTelegram /></a>
+              <a href="https://t.me/zv_nurs" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-blue-400 transition-colors"><FaTelegram /></a>
               <a href="mailto:zulunovnurik555@gmail.com" className="text-slate-400 hover:text-red-400 transition-colors"><FaEnvelope /></a>
             </div>
           </div>
