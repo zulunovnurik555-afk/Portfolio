@@ -1,12 +1,31 @@
-import { useState } from "react";
-import { projects } from "./projectsData.js";
-import { FaGithub, FaTelegram, FaEnvelope } from "react-icons/fa";
-import { translations } from "./Language";
+import { useState, useEffect } from "react";
+import { translations } from "./languages";
+import { FaGithub, FaTelegram, FaEnvelope, FaSpinner, FaCodeBranch, FaStar } from "react-icons/fa";
 
 export default function App() {
-  // По умолчанию ставим русский язык ('ru'). Можно поменять на 'ky' или 'en'
   const [lang, setLang] = useState("ru");
+  const [repos, setRepos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
   const t = translations[lang];
+
+  // Автоматический запрос к GitHub API при загрузке страницы
+  useEffect(() => {
+    fetch("https://api.github.com/users/zulunovnurik555-afk/repos?sort=updated&per_page=6")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          // Отфильтруем форки, оставим только твои личные проекты
+          const myProjects = data.filter(repo => !repo.fork);
+          setRepos(myProjects);
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Ошибка загрузки репозиториев:", err);
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans antialiased selection:bg-blue-500/30">
@@ -119,58 +138,82 @@ export default function App() {
           </div>
         </section>
 
-        {/* PROJECTS SECTION */}
+        {/* PROJECTS SECTION (ДИНАМИЧЕСКИЙ С GitHub API) */}
         <section id="projects" className="space-y-8 scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.projectsTitle}</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
-            {projects.map((project) => (
-              <div key={project.id} className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between group shadow-md">
-                <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-slate-200 group-hover:text-blue-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  {/* Описание проекта берем в зависимости от языка */}
-                  <p className="text-sm text-slate-400 leading-relaxed">
-                    {lang === "ky" ? "Кыргызстандын технологиялык хабы үчүн веб-платформа." : lang === "en" ? "Web platform for the technology hub of Kyrgyzstan." : project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="px-2.5 py-0.5 text-xs bg-blue-500/10 text-blue-400 rounded-md border border-blue-500/10">
-                        {tag}
-                      </span>
-                    ))}
+          
+          {loading ? (
+            <div className="flex justify-center py-12">
+              <FaSpinner className="animate-spin text-3xl text-blue-500" />
+            </div>
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-2">
+              {repos.map((repo) => (
+                <div key={repo.id} className="p-6 rounded-2xl bg-slate-800/40 border border-slate-800/80 hover:border-slate-700 transition flex flex-col justify-between group shadow-md">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xl font-bold text-slate-200 group-hover:text-blue-400 transition-colors uppercase">
+                        {repo.name.replace(/-/g, " ")}
+                      </h3>
+                      <div className="flex items-center gap-3 text-xs text-slate-400">
+                        {repo.stargazers_count > 0 && (
+                          <span className="flex items-center gap-1"><FaStar className="text-yellow-500"/> {repo.stargazers_count}</span>
+                        )}
+                        <span className="flex items-center gap-1"><FaCodeBranch /> {repo.language || "JS"}</span>
+                      </div>
+                    </div>
+                    <p className="text-sm text-slate-400 leading-relaxed">
+                      {repo.description || (lang === "ky" ? "Менин кодум камтылган коомдук репозиторий." : lang === "en" ? "Public repository containing my source code." : "Публичный репозиторий с моим исходным кодом.")}
+                    </p>
+                  </div>
+                  <div className="flex gap-4 pt-6 text-sm font-medium border-t border-slate-800/40 mt-6">
+                    <a href={repo.html_url} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
+                      {t.gitSource}
+                    </a>
+                    {repo.homepage && (
+                      <a href={repo.homepage} target="_blank" rel="noreferrer" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                        {t.liveSite}
+                      </a>
+                    )}
                   </div>
                 </div>
-                <div className="flex gap-4 pt-6 text-sm font-medium border-t border-slate-800/40 mt-6">
-                  <a href={project.github} target="_blank" rel="noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
-                    {t.gitSource}
-                  </a>
-                  <a href={project.live} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-200 transition-colors">
-                    {t.liveSite}
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </section>
 
-        {/* CONTACT SECTION */}
-        <section id="contact" className="space-y-6 scroll-mt-24 py-8 border-t border-slate-800/60">
-          <h2 className="text-3xl font-bold tracking-tight">{t.contact}</h2>
-          <p className="text-slate-400 max-w-md text-sm leading-relaxed">
-            {t.contactDesc}
-          </p>
-          <div className="flex gap-6 text-2xl pt-2">
-            <a href="https://github.com/zulunovnurik555-afk" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-100 transition-colors" title="GitHub">
-              <FaGithub />
-            </a>
-            <a href="https://t.me" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-blue-400 transition-colors" title="Telegram">
-              <FaTelegram />
-            </a>
-            <a href="mailto:zulunovnurik555@gmail.com" className="text-slate-400 hover:text-red-400 transition-colors" title="Email">
-              <FaEnvelope />
-            </a>
+        {/* CONTACT SECTION + РАБОЧАЯ ФОРМА */}
+        <section id="contact" className="grid gap-8 md:grid-cols-2 scroll-mt-24 py-8 border-t border-slate-800/60">
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold tracking-tight">{t.contact}</h2>
+            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
+              {t.contactDesc}
+            </p>
+            <div className="flex gap-6 text-2xl pt-2">
+              <a href="https://github.com/zulunovnurik555-afk" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-slate-100 transition-colors"><FaGithub /></a>
+              <a href="https://t.me" target="_blank" rel="noreferrer" className="text-slate-400 hover:text-blue-400 transition-colors"><FaTelegram /></a>
+              <a href="mailto:zulunovnurik555@gmail.com" className="text-slate-400 hover:text-red-400 transition-colors"><FaEnvelope /></a>
+            </div>
           </div>
+
+          {/* Форма обратной связи */}
+          <form action="https://formspree.io/f/xdavbebp" method="POST" className="space-y-4 bg-slate-800/20 p-6 rounded-2xl border border-slate-800">
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Имя / Name</label>
+              <input type="text" name="name" required className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500 transition-colors" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Email</label>
+              <input type="email" name="email" required className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500 transition-colors" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Сообщение / Message</label>
+              <textarea name="message" rows="4" required className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-500 transition-colors resize-none"></textarea>
+            </div>
+            <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 transition-colors py-2.5 rounded-xl font-medium text-sm shadow-md">
+              Send Message
+            </button>
+          </form>
         </section>
       </main>
 
