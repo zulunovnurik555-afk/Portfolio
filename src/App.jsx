@@ -9,20 +9,18 @@ export default function App() {
   
   const t = translations[lang];
 
-  // Автоматический запрос к GitHub API при загрузке страницы
   useEffect(() => {
     fetch("https://api.github.com/users/zulunovnurik555-afk/repos?sort=updated&per_page=6")
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
-          // Отфильтруем форки, оставим только твои личные проекты
           const myProjects = data.filter(repo => !repo.fork);
           setRepos(myProjects);
         }
         setLoading(false);
       })
       .catch((err) => {
-        console.error("Ошибка загрузки репозиториев:", err);
+        console.error("Ошибка:", err);
         setLoading(false);
       });
   }, []);
@@ -44,7 +42,7 @@ export default function App() {
               <a href="#contact" className="hover:text-blue-400 transition-colors">{t.contact}</a>
             </nav>
 
-            {/* ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ */}
+            {/* LANGUAGES TOGGLE */}
             <div className="flex gap-1.5 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs font-semibold">
               {["ru", "ky", "en"].map((l) => (
                 <button
@@ -63,7 +61,7 @@ export default function App() {
       </header>
 
       <main className="max-w-5xl mx-auto px-6 py-16 space-y-32">
-        {/* HERO SECTION */}
+        {/* HERO */}
         <section id="hero" className="py-12 space-y-6 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -88,7 +86,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ABOUT SECTION */}
+        {/* ABOUT */}
         <section id="about" className="space-y-6 scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.aboutTitle}</h2>
           <div className="grid gap-6 md:grid-cols-3 text-slate-400 text-base leading-relaxed">
@@ -107,7 +105,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SKILLS SECTION */}
+        {/* SKILLS */}
         <section id="skills" className="space-y-6 scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.skillsTitle}</h2>
           <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
@@ -138,7 +136,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* PROJECTS SECTION (ДИНАМИЧЕСКИЙ С GitHub API) */}
+        {/* PROJECTS */}
         <section id="projects" className="space-y-8 scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight border-b border-slate-800 pb-3">{t.projectsTitle}</h2>
           
@@ -153,7 +151,7 @@ export default function App() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xl font-bold text-slate-200 group-hover:text-blue-400 transition-colors uppercase">
-                        {repo.name.replace(/-/g, " ")}
+                        {repo.name ? repo.name.replace(/-/g, " ") : "Project"}
                       </h3>
                       <div className="flex items-center gap-3 text-xs text-slate-400">
                         {repo.stargazers_count > 0 && (
@@ -182,7 +180,7 @@ export default function App() {
           )}
         </section>
 
-        {/* CONTACT SECTION + РАБОЧАЯ ФОРМА */}
+        {/* CONTACT */}
         <section id="contact" className="grid gap-8 md:grid-cols-2 scroll-mt-24 py-8 border-t border-slate-800/60">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight">{t.contact}</h2>
@@ -196,7 +194,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Форма обратной связи */}
           <form action="https://formspree.io/f/xdavbebp" method="POST" className="space-y-4 bg-slate-800/20 p-6 rounded-2xl border border-slate-800">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Имя / Name</label>
@@ -217,7 +214,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* FOOTER */}
       <footer className="border-t border-slate-800/40 py-8 text-center text-xs text-slate-500">
         <p>&copy; {new Date().getFullYear()} Иматиллаев Нурсултан. {t.footerRights}</p>
       </footer>
