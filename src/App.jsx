@@ -14,7 +14,7 @@ export default function App() {
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
-          const myProjects = data.filter(repo => !repo.fork);
+          const myProjects = data.filter(repo => !repo.fork && repo.homepage);
           setRepos(myProjects);
         }
         setLoading(false);
